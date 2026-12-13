@@ -1,7 +1,7 @@
 # Ryan Skills｜自媒体口播动效与封面原创 AI Skill 集合
 
-> **出品**：Ryan的硅基补全计划（[@ryanfish1](https://github.com/ryanfish1)）  
-> **配套文字资料与全套提示词库**：👉 [**ryanfish1/ryan-ai-toolkit**](https://github.com/ryanfish1/ryan-ai-toolkit)
+> **出品**：Ryan的硅基补全计划（[@ryansayai](https://github.com/ryansayai)）  
+> **配套文字资料与全套提示词库**：👉 [**ryansayai/ryan-ai-toolkit**](https://github.com/ryansayai/ryan-ai-toolkit)
 
 本仓库收录 Ryan 实战打磨、可直接用于 **Google Antigravity（反重力）、Claude Code、Codex、Cursor** 等主流 AI Agent 的 **4 套原创口播视频包装与封面生成 Skill**，遵循社区通用 `skills/<name>/SKILL.md` 目录标准，开箱即用。
 
@@ -24,13 +24,13 @@
 
 ```bash
 # 安装本仓库全部 4 套 Skill
-npx skills add ryanfish1/ryan-skills
+npx skills add ryansayai/ryan-skills
 
 # 或只安装单个 Skill（例如只装口播 B-roll 或画布风）
-npx skills add ryanfish1/ryan-skills --skill koubo-broll
-npx skills add ryanfish1/ryan-skills --skill koubo-canvas
-npx skills add ryanfish1/ryan-skills --skill koubo-pixel
-npx skills add ryanfish1/ryan-skills --skill heijin-cover
+npx skills add ryansayai/ryan-skills --skill koubo-broll
+npx skills add ryansayai/ryan-skills --skill koubo-canvas
+npx skills add ryansayai/ryan-skills --skill koubo-pixel
+npx skills add ryansayai/ryan-skills --skill heijin-cover
 ```
 
 ### 方式 2：零代码小白装法（直接发一句话给反重力 / Claude Code / Codex）
@@ -38,7 +38,7 @@ npx skills add ryanfish1/ryan-skills --skill heijin-cover
 在你的视频项目文件夹里打开对话，复制发送：
 
 ```text
-请从 GitHub 仓库 https://github.com/ryanfish1/ryan-skills 读取 koubo-broll（或 koubo-canvas / koubo-pixel / heijin-cover），帮我把它仅安装到当前项目的 .agents/skills 目录里，不要装到全局目录。装好后告诉我怎么触发使用。
+请从 GitHub 仓库 https://github.com/ryansayai/ryan-skills 读取 koubo-broll（或 koubo-canvas / koubo-pixel / heijin-cover），帮我把它仅安装到当前项目的 .agents/skills 目录里，不要装到全局目录。装好后告诉我怎么触发使用。
 ```
 
 > 💡 **最佳实践（防上下文冗余与技能打架）**：做视频的项目里只装视频类 Skill，写代码或做财报的文件夹别混装，按项目隔离安装，Agent 智商永远满血！
