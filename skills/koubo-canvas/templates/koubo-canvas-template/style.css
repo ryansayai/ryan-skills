@@ -1,0 +1,229 @@
+@font-face{font-family:Inter;src:local('Inter');}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#18181a;font-family:'Noto Sans CJK SC','Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+:root{--cy:#5BC8F5;--yl:#FFD23F;--ink:#16161a;--card:#F4F4F6;--dk:#232327;--line:rgba(255,255,255,.14)}
+.en,.caps{font-family:Inter,sans-serif}
+/* host tag above talk card */
+.hosttag{transform-origin:0 100%;white-space:nowrap;display:flex;gap:12px;align-items:center;font:700 30px 'Noto Sans CJK SC';color:#eee;padding:8px 20px;border-radius:40px;background:rgba(20,20,24,.7);border:1.5px solid var(--line)}
+.hosttag b{color:#ff4d4d;font-size:20px}.hosttag i{font:600 16px Inter;letter-spacing:.24em;color:#9a9aa2;font-style:normal}
+/* talk HUD list (learned from the FredTalk reference): no pill, no border — heavy italic text on a soft dark backdrop */
+.tlbg{position:absolute;left:0;top:0;width:1100px;height:620px;background:radial-gradient(ellipse 820px 480px at 0 0,rgba(0,0,0,.62),rgba(0,0,0,.3) 55%,transparent 78%);opacity:0;pointer-events:none}
+.chips{position:absolute;left:66px;top:58px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.chip{display:flex;align-items:flex-start;gap:14px;white-space:nowrap}
+.chip .ix{font:900 22px 'Inter Display',Inter;font-style:italic;color:#7fb6ff;margin-top:8px;letter-spacing:.02em}
+.chip b{display:block;font:900 38px/1.12 'Noto Sans CJK SC';color:#fff;transform:skewX(-10deg);transform-origin:0 100%;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.chip i{display:block;margin-top:6px;font:600 13px Inter;letter-spacing:.28em;color:rgba(255,255,255,.62);font-style:normal;text-transform:uppercase}
+/* big words: heavy italic white, optional blue part, local dark backdrop (sits under the person cutout) */
+.big{position:absolute;font-family:'Noto Sans CJK SC';font-weight:900;line-height:1;white-space:nowrap;letter-spacing:.02em;transform:skewX(-10deg)}
+.big span{display:inline-block;transform-origin:50% 70%}
+.big.white,.big.yellow{color:#fff;text-shadow:0 8px 34px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.25)}
+.big span.bl{color:#78b4ff;text-shadow:0 0 30px rgba(70,140,255,.55),0 8px 34px rgba(0,0,0,.5)}
+.bigbg{position:absolute;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.6),rgba(0,0,0,.28) 45%,transparent 70%);pointer-events:none}
+/* lower third + verdict strip */
+.lower{position:absolute;left:64px;top:720px}
+.lt{position:absolute;left:0;top:0;white-space:nowrap}
+.lt b{display:block;font:900 52px 'Noto Sans CJK SC';line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.5);transform:skewX(-10deg);transform-origin:0 100%}
+.lt i{display:block;margin-top:6px;font:700 14px Inter;letter-spacing:.26em;color:#d8d8d8;font-style:normal;text-transform:uppercase}
+.lt.verdict b{font-size:46px}
+/* footnote */
+.foot{position:absolute;right:64px;top:1000px;text-align:right}
+.foot div{font:600 15px Inter;letter-spacing:.24em;color:rgba(255,255,255,.42);text-transform:uppercase;white-space:nowrap}
+/* subtitles */
+/* subtitles: default = 柱子哥 style (white on dark strip). .subs.stroke = match a burned-in white+black-outline subtitle */
+.subs{position:absolute;left:0;right:0;top:925px;text-align:center}
+.subs .cn span{display:inline-block;font:700 46px 'Noto Sans CJK SC';padding:4px 18px 6px;background:rgba(0,0,0,.55);border-radius:4px}
+.subs .en{margin-top:8px;font:500 24px Inter;color:rgba(255,255,255,.88);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.subs.stroke{top:906px}
+.subs.stroke .cn span{font:900 58px 'Noto Sans CJK SC';background:none;padding:0;-webkit-text-stroke:7px #000;paint-order:stroke fill;letter-spacing:.02em}
+.subs.stroke .en{margin-top:6px;font:700 25px Inter;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:none}
+/* pip */
+.pip{border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.keyed{filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+/* ===== world components ===== */
+.wc{position:absolute;transform-origin:50% 60%}
+.applabel{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.applabel .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:900 26px Inter;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.applabel b{font:800 38px Inter,'Noto Sans CJK SC';color:#fff}
+.badge{font:800 17px Inter;letter-spacing:.08em;color:var(--cy);border:2px solid var(--cy);border-radius:30px;padding:3px 12px}
+.shot{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);overflow:hidden}
+.shot img{display:block;width:100%;border-radius:12px}
+.slot{border:3px dashed #a0a0aa;border-radius:14px;display:grid;place-items:center;text-align:center;color:#6c6c76;font:700 28px 'Noto Sans CJK SC';background:repeating-linear-gradient(135deg,#ececf0 0 18px,#e4e4ea 18px 36px)}
+.slot small{display:block;font:600 16px Inter;letter-spacing:.2em;color:#9a9aa4;margin-top:8px}
+.mac{background:var(--dk);border-radius:22px;border:1.5px solid rgba(255,255,255,.1);box-shadow:0 40px 90px rgba(0,0,0,.6);overflow:hidden}
+.mac .bar{height:58px;display:flex;align-items:center;gap:10px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mac .bar u{width:14px;height:14px;border-radius:50%;display:block}
+.mac .bar b{margin-left:14px;font:800 24px 'Noto Sans CJK SC';color:#eee;white-space:nowrap}
+.mac .bar i{margin-left:auto;font:700 13px Inter;letter-spacing:.22em;color:#8a8a94;font-style:normal}
+.mac .body{padding:26px 28px}
+.stat .num{font:900 150px Inter;line-height:.95;background:linear-gradient(180deg,#8fe0ff,#3aa8f0);-webkit-background-clip:text;color:transparent;white-space:nowrap;letter-spacing:-.02em}
+.stat .num.yl{background:none;color:var(--yl)}
+.stat .num small{font:900 54px 'Noto Sans CJK SC';-webkit-text-fill-color:#fff;margin-left:8px}
+.stat .cn{font:800 34px 'Noto Sans CJK SC';margin-top:14px;white-space:nowrap}
+.stat .en{font:700 15px Inter;letter-spacing:.26em;color:#9aa0a8;margin-top:6px;text-transform:uppercase;white-space:nowrap}
+.brk{position:absolute;border:0 solid var(--yl)}
+.hl{position:absolute;border:4px solid var(--yl);border-radius:12px;box-shadow:0 0 0 6px rgba(255,210,63,.18)}
+.cursor{position:absolute;width:44px;height:44px;z-index:5}
+.ripple{position:absolute;border-radius:50%;border:3px solid rgba(91,200,245,.9)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:40px;background:rgba(24,26,30,.86);border:1.5px solid rgba(160,220,255,.3);white-space:nowrap}
+.pill b{font:800 26px 'Noto Sans CJK SC'}.pill i{font:700 13px Inter;letter-spacing:.22em;color:var(--cy);font-style:normal}
+.bubble{background:#2f8cff;color:#fff;font:700 28px 'Noto Sans CJK SC';padding:16px 24px;border-radius:22px 22px 6px 22px;white-space:nowrap;display:inline-block}
+.call{background:#2c2c32;border:1.5px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.call b{font:800 24px 'Noto Sans CJK SC'}.call i{font:600 14px Inter;color:#9a9aa4;font-style:normal;letter-spacing:.12em}
+.ok{width:30px;height:30px;border-radius:50%;background:var(--cy);display:grid;place-items:center;color:#0c2230;font:900 18px Inter}
+.cell{position:absolute;border-radius:5px;background:rgba(255,255,255,.07)}
+.cell.on{background:linear-gradient(180deg,#8fe0ff,#3aa8f0)}
+.dim{position:absolute;inset:0;background:rgba(24,24,26,.72);border-radius:inherit;opacity:0;pointer-events:none}
+.steps{position:absolute;left:50%;top:40px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 22px;border-radius:40px;background:rgba(16,18,22,.6);border:1.5px solid rgba(255,255,255,.12);white-space:nowrap}
+.steps span{font:800 26px 'Noto Sans CJK SC';color:rgba(255,255,255,.38);display:flex;align-items:center;gap:8px}
+.steps span u{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:block}
+.steps span.done{color:#cfefff}.steps span.done u{background:var(--cy);border-color:var(--cy)}
+.steps span.cur{color:#fff}.steps span.cur u{background:#fff;border-color:#fff;box-shadow:0 0 12px var(--cy)}
+.steps em{width:26px;height:2px;background:rgba(255,255,255,.25);display:block}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:22px;align-items:flex-end}
+.ubub{max-width:880px;background:#2f8cff;color:#fff;font:700 31px/1.5 'Noto Sans CJK SC';padding:18px 26px;border-radius:24px 24px 6px 24px}
+.ubub mark{background:none;color:inherit;transition:none;border-radius:6px;padding:0 2px}
+.ubub mark.on{background:var(--yl);color:#14161a}
+.ubub .cur{display:inline-block;width:3px;height:1.05em;background:#fff;vertical-align:-3px;margin-left:2px}
+.dots{align-self:flex-start;display:flex;gap:9px;padding:20px 24px;background:#33333a;border-radius:24px 24px 24px 6px}
+.dots u{width:12px;height:12px;border-radius:50%;background:#b8b8c0;display:block}
+.aipill{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;border-radius:40px;background:#26262b;border:1.5px solid rgba(255,255,255,.12);white-space:nowrap;font:800 28px Inter,'Noto Sans CJK SC'}
+.aipill i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 22px Inter;font-style:normal;color:#fff;background:#3a3a44}
+.doc{background:var(--card);border-radius:22px;padding:26px 30px;box-shadow:0 40px 90px rgba(0,0,0,.6);color:#1a1a1e}
+.doc h4{font:800 28px Inter,'Noto Sans CJK SC';display:flex;align-items:center;gap:12px;white-space:nowrap}
+.doc h4 small{font:700 14px Inter;letter-spacing:.2em;color:#8a8a94}
+.doc .ln{height:14px;border-radius:7px;background:#dcdce2;margin-top:16px}
+.doc .tags{display:flex;gap:10px;margin-top:20px}
+.doc .tags span{font:800 20px 'Noto Sans CJK SC';padding:6px 14px;border-radius:10px;background:#e6f6fd;color:#1b7fb0;white-space:nowrap}
+.neq{display:flex;align-items:center;gap:22px;padding:20px 26px;border-radius:20px;background:#232327;border:1.5px solid rgba(255,255,255,.12);white-space:nowrap}
+.neq b{font:900 40px 'Noto Sans CJK SC'}.neq em{font:900 46px Inter;color:#ff5c57;font-style:normal}
+.neq i{display:block;font:700 14px Inter;letter-spacing:.24em;color:#8a8a94;font-style:normal;margin-top:6px}
+.layer{padding:20px 26px;border-radius:20px;background:#232327;border:1.5px solid rgba(255,255,255,.12);white-space:nowrap}
+.layer b{display:block;font:900 36px 'Noto Sans CJK SC'}.layer i{display:block;font:700 14px Inter;letter-spacing:.24em;color:#8a8a94;font-style:normal;margin-top:6px}
+.layer.key{border:3px solid var(--yl);box-shadow:0 0 0 7px rgba(255,210,63,.14)}
+.numtag{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--cy);color:#0b2230;font:900 26px Inter}
+/* ===== slot cards (FredTalk-style) ===== */
+.sc{--rc:110,168,255;--glow:0;position:absolute;border-radius:22px;background:linear-gradient(180deg,rgba(30,37,54,.94),rgba(15,18,27,.95));border:2px solid rgba(130,150,190,.22);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;transform-origin:50% 60%}
+.sc.gold{--rc:231,178,76}
+.sc.filled{border-color:rgba(var(--rc),.55)}
+.sc.active,.sc.past{border-width:2.5px;border-color:rgba(var(--rc),calc(.5 + .5*var(--glow)));box-shadow:0 0 0 1px rgba(var(--rc),calc(.45*var(--glow))),0 0 46px rgba(var(--rc),calc(.6*var(--glow))),0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 60px rgba(var(--rc),calc(.10*var(--glow)))}
+.sc.active{background:linear-gradient(180deg,rgba(36,46,68,.96),rgba(17,21,32,.96))}
+.sc .gnum{position:absolute;left:22px;top:-26px;font:900 190px/1 'Inter Display',Inter;font-style:italic;color:rgba(255,255,255,.045);letter-spacing:-.04em}
+.sc .q{position:absolute;left:34px;top:28px;font:900 46px Inter;font-style:italic;color:rgba(255,255,255,.2)}
+.sc .ct{position:absolute;inset:0;padding:30px 34px}
+.sc h3{font:900 46px/1.15 'Noto Sans CJK SC';transform:skewX(-10deg);transform-origin:0 100%;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap}
+.sc .sen{margin-top:10px;font:600 15px Inter;letter-spacing:.28em;color:#8a96ad;text-transform:uppercase;white-space:nowrap}
+.sc .inner{margin-top:22px}
+.sc .tk{position:absolute;bottom:14px;width:16px;height:16px;border:0 solid rgba(255,255,255,.32);display:block}
+.sc .tk.l{left:14px;border-left-width:1.5px;border-bottom-width:1.5px}.sc .tk.r{right:14px;border-right-width:1.5px;border-bottom-width:1.5px}
+.sc .tags{display:flex;gap:12px;flex-wrap:wrap}
+.stag{display:inline-block;font:800 28px 'Noto Sans CJK SC';padding:7px 16px;border-radius:11px;border:1.5px solid rgba(var(--rc,110,168,255),.6);color:#e9eef8;background:rgba(var(--rc,110,168,255),.07);white-space:nowrap}
+.stag.grey{border-color:rgba(255,255,255,.22);color:#aab2c2;background:rgba(255,255,255,.04)}
+.sbadge{position:absolute;left:34px;bottom:30px;font:900 26px 'Noto Sans CJK SC';padding:9px 22px;border-radius:12px;color:#0d1a2e;background:linear-gradient(180deg,rgba(var(--rc),1),rgba(var(--rc),.78));transform:skewX(-8deg);white-space:nowrap}
+.sc.gold .sbadge{color:#2a1c05}
+.squote{font:500 28px/1.5 'Noto Sans CJK SC';color:#b8c0cf;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);white-space:nowrap}
+.sneq{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.sneq b{font:900 44px 'Noto Sans CJK SC';transform:skewX(-10deg);display:inline-block}
+.sneq em{font:900 46px Inter;font-style:normal;color:rgb(var(--rc))}
+.sarrow{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 24px Inter;color:#0d1a2e;background:rgb(110,168,255);box-shadow:0 0 18px rgba(110,168,255,.55)}
+.sc h3 em{font-style:normal;color:rgb(var(--rc));margin:0 10px}
+/* opening typing line: an input field drawn as text + hairline underline, no box */
+.typebox{position:absolute;left:66px;top:58px;width:800px}
+.typebox .hd{display:flex;align-items:center;gap:12px;font:700 14px Inter,'Noto Sans CJK SC';letter-spacing:.28em;color:rgba(255,255,255,.62)}
+.typebox .hd em{width:26px;height:2px;background:#7fb6ff;display:block}
+.typebox .tx{white-space:pre-wrap;margin-top:12px;padding:0 60px 14px 0;font:900 36px/1.42 'Noto Sans CJK SC';color:#fff;transform:skewX(-8deg);transform-origin:0 100%;text-shadow:0 3px 14px rgba(0,0,0,.55);border-bottom:2px solid rgba(255,255,255,.4)}
+.typebox .tx mark{background:none;color:inherit;padding:0}
+.typebox .tx mark.on{color:#78b4ff}
+.typebox .tx .cur{display:inline-block;width:4px;height:1.02em;background:#78b4ff;vertical-align:-5px;margin-left:4px}
+.typebox .send{position:absolute;right:4px;bottom:16px;font:900 30px Inter;color:rgba(255,255,255,.4)}
+.typebox .send.on{color:#78b4ff;text-shadow:0 0 16px rgba(70,140,255,.7)}
+/* blue, bigger highlights inside a chat bubble */
+.ubub.blue mark.on{background:#d9f1ff;color:#0a4a80;font-size:1.14em;font-weight:900;padding:0 8px;border-radius:8px}
+.ubub.lg{font-size:36px}
+
+/* full-page chapter title (learned from the FredTalk reference) */
+.chap{position:absolute;inset:0;overflow:hidden;background:#0b0c10}
+.chap .cbg{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 0;filter:blur(16px) brightness(.4) saturate(.7)}
+.chap .cvig{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(0,0,0,.15),rgba(0,0,0,.6))}
+.chap .cin{position:absolute;left:0;right:0;top:330px;text-align:center}
+.chap .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:26px}
+.chap .orn u{width:90px;height:1.5px;background:rgba(255,255,255,.45);display:block}
+.chap .orn s{width:10px;height:10px;border:1.5px solid #78b4ff;transform:rotate(45deg);display:block}
+.chap .l1,.chap .l2{font:900 104px/1.18 'Noto Sans CJK SC';white-space:nowrap;transform:skewX(-10deg);letter-spacing:.04em}
+.chap .l1{color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.chap .l2{color:#78b4ff;text-shadow:0 0 34px rgba(70,140,255,.45),0 8px 40px rgba(0,0,0,.6)}
+.chap .cen{margin-top:26px;font:600 18px Inter;letter-spacing:.42em;color:rgba(255,255,255,.6);text-transform:uppercase}
+/* station title block: italic number + heavy italic title + caps, no boxes */
+.applabel .numtag{width:auto;height:auto;background:none;border-radius:0;color:#78b4ff;font:900 40px 'Inter Display',Inter;font-style:italic}
+.applabel b{font:900 40px 'Noto Sans CJK SC';transform:skewX(-10deg);display:inline-block}
+.applabel .badge{border:none;padding:0;color:rgba(255,255,255,.5);font:600 14px Inter;letter-spacing:.3em;margin-left:6px}
+/* top-left key words: summarising words, large, typed; English centred directly under the Chinese */
+.keytag{position:absolute;left:70px;top:60px;display:inline-flex;flex-direction:column;align-items:center}
+.keytag .kc{font:900 76px/1.08 'Noto Sans CJK SC';color:#fff;white-space:nowrap;transform:skewX(-10deg);text-shadow:0 6px 26px rgba(0,0,0,.6);letter-spacing:.02em}
+.keytag .kc span.bl{color:#78b4ff;text-shadow:0 0 28px rgba(70,140,255,.5),0 6px 26px rgba(0,0,0,.55)}
+.keytag .kc .cur{display:inline-block;width:6px;height:.92em;background:#78b4ff;vertical-align:-6px;margin-left:6px}
+.keytag .ke{margin-top:10px;font:600 16px Inter;letter-spacing:.32em;color:rgba(255,255,255,.66);text-transform:uppercase;white-space:nowrap;text-align:center}
+.tlbg{width:1150px;height:560px;background:radial-gradient(ellipse 760px 400px at 0 0,rgba(0,0,0,.6),rgba(0,0,0,.28) 55%,transparent 80%)}
+/* top-left key-word font options (must differ from the heavy italic sans of the big words) */
+body[data-kf=A] .keytag .kc{font:900 74px/1.1 'Noto Serif CJK SC';transform:none;letter-spacing:.06em}
+body[data-kf=B] .keytag .kc{font:500 70px/1.1 'Noto Sans CJK SC';transform:none;letter-spacing:.14em}
+body[data-kf=C] .keytag .kc{font:500 80px/1.1 'Noto Serif CJK SC';transform:none;letter-spacing:.08em}
+/* ===== key card (FredTalk title-card style) ===== */
+.kcard{--bar:1;position:absolute;left:66px;top:58px;transform-origin:0 0;white-space:nowrap}
+.kcard .t{display:none}
+.kcard .lab{font:700 19px 'Noto Sans CJK SC';letter-spacing:.24em;color:rgba(255,255,255,.58)}
+.kcard .ttl{position:relative;font:900 74px/1.12 'Noto Serif CJK SC';letter-spacing:.05em;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35)) drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+/* the gradient lives on every glyph, so each glyph can animate on its own */
+.kcard .ttl span{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
+  background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%),linear-gradient(180deg,#ffffff 0%,#e6eefc 48%,#a9c3ec 100%)}
+.kcard .ttl span.bl{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%),linear-gradient(180deg,#eef4ff 0%,#8fbaff 50%,#3f86ff 100%)}
+.kcard .ken{margin-top:6px;font:600 14px Inter;letter-spacing:.32em;color:rgba(255,255,255,.55);text-transform:uppercase}
+/* A: smoked title card — dark translucent panel, hairline border, inner top light (1:46 in the reference) */
+body[data-kc=A] .kcard,body:not([data-kc]) .kcard{padding:16px 32px 16px 28px;border-radius:14px;background:linear-gradient(180deg,rgba(30,32,38,.80),rgba(11,12,15,.86));border:1.5px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+/* B: solid conclusion bar — silver-blue metal bar with dark text (the 0:52 gold bar, recoloured) */
+body[data-kc=B] .kcard{padding:0;background:none}
+body[data-kc=B] .kcard .lab{display:none}
+body[data-kc=B] .kcard .ttlw{display:inline-block;padding:8px 32px 10px;border-radius:10px;background:linear-gradient(180deg,#f6f9fe 0%,#d4def0 55%,#aebfdc 100%);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(40,60,100,.25);clip-path:inset(0 calc((1 - var(--bar))*100%) 0 0 round 10px)}
+body[data-kc=B] .kcard .ttl{font-size:64px;filter:none}
+body[data-kc=B] .kcard .ttl span{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%),linear-gradient(180deg,#1a2848,#0b1428)}
+body[data-kc=B] .kcard .ttl span.bl{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%),linear-gradient(180deg,#3a7ae8,#1849b0)}
+body[data-kc=B] .kcard .ken{margin:10px 0 0 4px;color:rgba(255,255,255,.72);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* C: no border — corner ticks close in + soft dark backdrop (the L-ticks on the reference's cards) */
+body[data-kc=C] .kcard{padding:20px 36px 18px 32px}
+body[data-kc=C] .kcard .t{--g:0px;display:block;position:absolute;width:26px;height:26px;border:0 solid rgba(255,255,255,.8)}
+body[data-kc=C] .kcard .tl{left:calc(0px - var(--g));top:calc(0px - var(--g));border-left-width:2.5px;border-top-width:2.5px}
+body[data-kc=C] .kcard .tr{right:calc(0px - var(--g));top:calc(0px - var(--g));border-right-width:2.5px;border-top-width:2.5px}
+body[data-kc=C] .kcard .bl{left:calc(0px - var(--g));bottom:calc(0px - var(--g));border-left-width:2.5px;border-bottom-width:2.5px}
+body[data-kc=C] .kcard .br{right:calc(0px - var(--g));bottom:calc(0px - var(--g));border-right-width:2.5px;border-bottom-width:2.5px}
+body[data-kc=C] .kcard .lab::before{content:'';display:inline-block;width:24px;height:2px;background:#78b4ff;vertical-align:5px;margin-right:12px}
+body[data-kc=C] .kcard .ttl{font-size:78px}
+/* ===== downloaded open-licence fonts (OFL / IPA) ===== */
+@font-face{font-family:'Glow Sans SC';font-weight:800;src:url(fonts/GlowSansSC-Normal-ExtraBold.otf)}
+@font-face{font-family:'Glow Sans SC';font-weight:900;src:url(fonts/GlowSansSC-Normal-Heavy.otf)}
+@font-face{font-family:'Smiley Sans';src:url(fonts/SmileySans-Oblique.ttf)}
+@font-face{font-family:'LXGW Neo XiHei';src:url(fonts/neoxihei.ttf)}
+@font-face{font-family:'ZCOOL QingKe HuangYou';src:url(fonts/zcool_qk.ttf)}
+/* key-card title font options (sans) */
+body[data-kt=N] .kcard .ttl{font:700 72px/1.14 'Noto Sans CJK SC';letter-spacing:.08em}
+body[data-kt=G] .kcard .ttl{font:900 74px/1.14 'Glow Sans SC';letter-spacing:.04em}
+body[data-kt=S] .kcard .ttl{font:400 84px/1.08 'Smiley Sans';letter-spacing:.03em}
+body[data-kt=X] .kcard .ttl{font:400 74px/1.14 'LXGW Neo XiHei';letter-spacing:.08em}
+body[data-kt=Z] .kcard .ttl{font:400 80px/1.1 'ZCOOL QingKe HuangYou';letter-spacing:.04em}
+
+/* ===== chat-bubble colour options (the saturated #2f8cff bubble was too glaring) ===== */
+body[data-bub] .ubub{color:#eef2f8;border-radius:22px 22px 6px 22px}
+body[data-bub] .ubub .cur{background:#9cc4ff}
+/* A graphite */
+body[data-bub=A] .ubub{background:#2b2e35;border:1px solid rgba(255,255,255,.08)}
+body[data-bub=A] .ubub.blue mark.on{background:rgba(120,180,255,.16);color:#cfe2ff;font-size:1.08em;font-weight:900;padding:0 6px;border-radius:6px}
+/* B misty navy (low saturation) */
+body[data-bub=B] .ubub{background:#33445f;border:1px solid rgba(160,190,240,.14)}
+body[data-bub=B] .ubub.blue mark.on{background:rgba(255,255,255,.14);color:#fff;font-size:1.08em;font-weight:900;padding:0 6px;border-radius:6px}
+/* C light grey bubble, dark text */
+body[data-bub=C] .ubub{background:#e6eaf0;color:#1a2130}
+body[data-bub=C] .ubub .cur{background:#1a2130}
+body[data-bub=C] .ubub.blue mark.on{background:#cddcf5;color:#0d3a8a;font-size:1.08em;font-weight:900;padding:0 6px;border-radius:6px}
+/* D smoked glass — same family as the top-left key card; keywords in the card's blue metal gradient, no box */
+body[data-bub=D] .ubub{background:linear-gradient(180deg,rgba(52,56,66,.92),rgba(30,32,38,.94));border:1.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px rgba(0,0,0,.35)}
+body[data-bub=D] .ubub.blue mark.on{background:linear-gradient(180deg,#eef4ff 0%,#8fbaff 55%,#4a8dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.1em;font-weight:900;padding:0 2px}

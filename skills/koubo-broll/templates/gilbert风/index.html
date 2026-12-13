@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK SC',sans-serif;z-index:0}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}.nw{white-space:nowrap}
+.grp{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.kw{font-weight:900;display:inline-block;transform:skewX(-9deg) scaleX(.92);transform-origin:0 50%;letter-spacing:.5px}
+.ken{font-family:'Inter',sans-serif;font-style:italic;font-weight:500;opacity:.82}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.card{position:absolute;background:#fff;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.10)}
+.hlt{background-image:linear-gradient(rgba(255,206,48,.75),rgba(255,206,48,.75));background-repeat:no-repeat;background-position:0 70%;background-size:0% 62%}
+/* TH */
+#thbg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#thdim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(6,6,8,.38),rgba(6,6,8,.72) 75%)}
+#win{position:absolute;left:80px;top:690px;width:920px;height:460px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);outline:1.5px solid rgba(255,255,255,.14);outline-offset:-1.5px;transform-origin:50% 50%}
+#thimg{width:920px;height:460px;display:block}
+.en{position:absolute;left:140px;width:800px;top:1188px;text-align:center;color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:23px;line-height:30px;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.6)}
+.ann{position:absolute;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:8px;background:#F4F4F2;color:#111;font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:28px;margin-right:12px;vertical-align:middle;text-shadow:none;transform:translateY(-4px)}
+#chap{left:100px;top:282px}
+#chapn{font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:30px;color:rgba(255,255,255,.55);letter-spacing:.12em;margin-top:8px}
+#cbox{left:150px;top:1272px;width:750px;height:74px;border-radius:37px;background:rgba(255,255,255,.95);display:flex;align-items:center;padding:0 12px 0 30px;color:#222;font-size:28px}
+#cbox .txt{flex:1;white-space:nowrap;overflow:hidden}
+#cbox .send{width:96px;height:52px;border-radius:26px;background:#111;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.caret{display:inline-block;width:3px;height:30px;background:#222;vertical-align:middle;margin-left:2px}
+/* canvas */
+#L_cv{background:#BEBEBC}
+#dots{position:absolute;inset:0;background-image:radial-gradient(circle,#9b9b99 2.2px,transparent 2.7px);background-size:28px 28px;background-position:6px 10px}
+#cvvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 50%,rgba(0,0,0,.16))}
+.src{position:absolute;right:100px;top:262px;text-align:right;color:#2a2a2a}
+.src b{display:block;font-size:24px;font-weight:700}
+.src span{display:block;font-family:'Inter',sans-serif;font-size:18px;color:#5a5a58;margin-top:4px;letter-spacing:.04em}
+.tag{position:absolute;font-family:'Inter',sans-serif;font-size:18px;font-weight:600;letter-spacing:.22em;color:#555}
+.pillL{position:absolute;left:100px;top:278px;height:60px;padding:0 24px 0 14px;background:#F4F4F2;border-radius:30px;display:flex;align-items:center;gap:10px;transform-origin:0 50%;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.pillL img{width:40px;height:40px}
+.pillL .num{width:40px;height:40px;border-radius:8px;background:#111;color:#fff;font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.pillL b{font-size:28px;font-weight:900;color:#121212;display:inline-block;transform:skewX(-8deg)}
+.pillL i{font-family:'Inter',sans-serif;font-size:19px;color:#666;font-weight:500}
+.ytag{position:absolute;height:38px;padding:0 12px;background:#FFCE30;color:#111;border-radius:6px;font-weight:900;font-size:22px;line-height:38px;transform-origin:50% 50%}
+.mk{position:absolute;font-family:'Inter',sans-serif;font-size:13px;color:rgba(0,0,0,.45);letter-spacing:.1em}
+.ring{position:absolute;width:76px;height:76px;border-radius:50%;border:4px solid #FFCE30;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+/* dark */
+#dkbg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#dkdim{position:absolute;inset:0;background:rgba(0,0,0,.76)}
+#dkvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.wlab{position:absolute;font-family:'Inter',sans-serif;font-size:17px;font-weight:600;letter-spacing:.24em;color:rgba(255,255,255,.55)}
+/* 阿杜风 backgrounds */
+.bgk{position:absolute;inset:0;overflow:hidden}
+.bgk.dark{background:#08090E}
+.bgk.light{background:#F2F1EF}
+.bgk .dotsD{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.09) 1.7px,transparent 2.2px);background-size:34px 34px;background-position:12px 8px}
+.bgk .dotsL{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.11) 1.7px,transparent 2.2px);background-size:34px 34px;background-position:12px 8px}
+.bgk .sweep{position:absolute;top:-400px;left:0;width:700px;height:2800px;transform-origin:0 0}
+.bgk .spot{position:absolute;width:900px;height:900px;border-radius:50%}
+/* HUD */
+#hud{position:absolute;left:0;top:0;width:1080px;height:340px;z-index:6;pointer-events:none}
+#hch{position:absolute;left:100px;top:246px;font-size:27px;font-weight:900;letter-spacing:.5px}
+#hch .sl{font-family:'Inter',sans-serif;font-weight:800;opacity:.45;margin-right:10px}
+#htc{position:absolute;right:100px;top:252px;font-family:'DejaVu Sans Mono',monospace;font-size:18px;letter-spacing:.06em}
+#hbar{position:absolute;left:100px;top:296px;width:880px;height:6px}
+.hseg{position:absolute;top:0;height:6px;border-radius:1px;overflow:hidden}
+.hseg i{position:absolute;left:0;top:0;height:6px;display:block}
+#foot{position:absolute;right:200px;top:1462px;font-size:19px;font-weight:700;letter-spacing:.04em;z-index:6}
+/* 阿杜风 subtitles */
+#sCN{position:absolute;left:100px;width:880px;top:1322px;text-align:center;white-space:nowrap;font-size:52px;line-height:66px;font-weight:900;color:#fff;-webkit-text-stroke:8px rgba(10,10,14,.95);paint-order:stroke fill;letter-spacing:1px;z-index:6}
+#sEN{position:absolute;left:100px;width:880px;top:1402px;text-align:center;white-space:nowrap;font-family:'Inter',sans-serif;font-size:25px;line-height:34px;font-weight:700;color:#fff;-webkit-text-stroke:5px rgba(10,10,14,.9);paint-order:stroke fill;z-index:6}
+/* B-roll content shift */
+#L_cv .grp,#L_dk .grp{transform:translateY(90px)}
+/* subs */
+#subbox{position:absolute;left:150px;width:780px;top:1094px;height:150px;border-radius:14px;background:rgba(12,12,12,.62)}
+#cnB{position:absolute;left:90px;width:900px;top:1102px;text-align:center;color:#fff;font-size:34px;line-height:44px;font-weight:700;-webkit-text-stroke:5px #000;paint-order:stroke fill;letter-spacing:.5px}
+</style></head>
+<body>
+<div id="stage">
+<!-- ================= TALKING HEAD ================= -->
+<div id="L_th" class="layer">
+  <div class="bgk dark" id="bgTH"><div class="spot"></div><div class="spot"></div><div class="spot"></div><div class="dotsD"></div><div class="sweep"></div></div>
+  <div id="win"><img id="thimg"></div>
+  
+  <svg id="annsvg" class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;display:none">
+    <defs><marker id="ah" markerWidth="12" markerHeight="12" refX="7" refY="6" orient="auto"><path d="M1,1 L8,6 L1,11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></marker></defs>
+  </svg>
+  <div id="annbox"></div>
+  <div id="chap" class="ann nw" style="top:372px"><div><span class="badge" id="chapb">1</span><span class="kw" id="chapt" style="font-size:48px">配色</span> <span class="ken" id="chape" style="font-size:22px">(Color)</span></div><div id="chapn">01 / 05</div></div>
+  <div id="cbox" class="abs" style="top:446px;left:100px;width:880px"><div class="txt" id="ctxt"></div><div class="send">发送</div></div>
+</div>
+
+<!-- ================= CANVAS ================= -->
+<div id="L_cv" class="layer"><div id="dots"></div><div id="cvvig"></div>
+  <!-- S1 cascade -->
+  <div id="g_s1" class="grp">
+    <div id="m_ppt" class="card" style="left:120px;top:300px;width:600px;height:338px;overflow:hidden;background:linear-gradient(135deg,#2b1055,#5b2bd6 45%,#1fa2ff)">
+      <div class="abs" style="left:-60px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,80,220,.55),transparent 65%)"></div>
+      <div class="abs nw" style="left:0;width:600px;top:70px;text-align:center;color:#fff;font-size:52px;font-weight:900;text-shadow:0 0 18px #c8a8ff,0 0 40px #7c4dff">AI 赋能 · 未来已来</div>
+      <div class="abs nw" style="left:0;width:600px;top:146px;text-align:center;color:rgba(255,255,255,.8);font-size:22px">重新定义效率的边界</div>
+      <div class="abs" style="left:60px;top:205px;display:flex;gap:24px">
+        <div style="width:144px;height:92px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 18px rgba(120,200,255,.5)"></div>
+        <div style="width:144px;height:92px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 18px rgba(120,200,255,.5)"></div>
+        <div style="width:144px;height:92px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 18px rgba(120,200,255,.5)"></div>
+      </div>
+      <div class="mk" style="right:10px;bottom:6px;color:rgba(255,255,255,.6)">PPT · 示意</div>
+    </div>
+    <div id="m_post" class="card" style="left:640px;top:440px;width:300px;height:420px;overflow:hidden;background:#0b0b1e">
+      <div class="abs" style="left:40px;top:40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,255,.7),rgba(170,60,255,.5) 45%,transparent 70%)"></div>
+      <div class="abs nw" style="left:0;width:300px;top:250px;text-align:center;font-size:46px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#ff4fd8);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,80,220,.7))">突破边界</div>
+      <div class="abs nw" style="left:70px;top:336px;width:160px;height:44px;border-radius:22px;background:linear-gradient(90deg,#7c4dff,#ff4fd8);color:#fff;font-size:20px;font-weight:700;text-align:center;line-height:44px;box-shadow:0 0 20px rgba(255,80,220,.8)">立即了解 →</div>
+      <div class="mk" style="right:10px;bottom:6px;color:rgba(255,255,255,.6)">海报 · 示意</div>
+    </div>
+    <div id="m_copy" class="card" style="left:150px;top:690px;width:560px;height:300px;padding:28px 32px">
+      <div style="font-size:20px;color:#888;font-weight:700;margin-bottom:12px">文案</div>
+      <div style="font-size:25px;line-height:1.65;color:#333">在这个快速变化的时代，真正的竞争力不是努力，而是选择。值得注意的是，每一次选择都在重塑我们……</div>
+      <div class="mk" style="right:12px;bottom:8px">文案 · 示意</div>
+    </div>
+    <div id="t3s" class="abs nw" style="left:760px;top:300px;height:56px;padding:0 20px;border-radius:28px;background:#111;color:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:28px;line-height:56px">&lt; 3 s</div>
+    <div id="y1" class="ytag nw" style="left:640px;top:286px">AI 味</div>
+    <div id="y2" class="ytag nw" style="left:868px;top:426px">AI 味</div>
+    <div id="y3" class="ytag nw" style="left:630px;top:676px">AI 味</div>
+  </div>
+  <!-- S2 two images -->
+  <div id="g_s2" class="grp">
+    <div id="lt" class="tag nw" style="left:100px;top:262px">默认  DEFAULT</div>
+    <div id="rt" class="tag nw" style="left:560px;top:262px">改过  REVISED</div>
+    <div id="cL" class="card" style="left:100px;top:300px;width:420px;height:747px;overflow:hidden;transform-origin:50% 50%"><img src="ev/left.jpg" style="width:420px;height:747px;display:block"><div id="dL" class="abs" style="inset:0;background:#BEBEBC;opacity:0"></div></div>
+    <div id="cR" class="card" style="left:560px;top:300px;width:420px;height:747px;overflow:hidden;transform-origin:50% 50%"><img src="ev/right.jpg" style="width:420px;height:747px;display:block"><div id="dR" class="abs" style="inset:0;background:#BEBEBC;opacity:0"></div>
+      <div id="r1" class="ring" style="left:62px;top:88px"></div><div id="r2" class="ring" style="left:262px;top:244px"></div><div id="r3" class="ring" style="left:172px;top:322px"></div></div>
+  </div>
+  <!-- S5 old styles -->
+  <div id="g_s5" class="grp">
+    <div class="src nw" id="s5src"><b>来源：我之前做的视频</b><span>MY OWN VIDEOS · 2026.10 – 11</span></div>
+    <div id="vH" class="card" style="left:330px;top:330px;width:420px;height:747px;overflow:hidden;transform-origin:0 0"><img id="vHi" style="width:420px;height:747px;display:block"></div>
+    <div id="vF" class="card" style="left:400px;top:420px;width:280px;height:498px;overflow:hidden"><img id="vFi" style="width:280px;height:498px;display:block"></div>
+    <div id="vA" class="card" style="left:700px;top:420px;width:280px;height:498px;overflow:hidden"><img id="vAi" style="width:280px;height:498px;display:block"></div>
+    <div id="capH" class="tag nw" style="left:100px;top:934px;width:280px;text-align:center;letter-spacing:.1em">橙光 HUD</div>
+    <div id="capF" class="tag nw" style="left:400px;top:934px;width:280px;text-align:center;letter-spacing:.1em">界面风</div>
+    <div id="capA" class="tag nw" style="left:700px;top:934px;width:280px;text-align:center;letter-spacing:.1em">阿杜风</div>
+  </div>
+  <!-- R2 layout -->
+  <div id="g_r2" class="grp">
+    <div class="pillL nw" id="p_r2"><div class="num">02</div><b>骨架</b><i>(Layout)</i></div>
+    <div id="ab" class="card" style="left:240px;top:356px;width:600px;height:716px;overflow:hidden;border-radius:4px">
+      <div id="wf_old">
+        <div id="w_t" class="abs" style="left:110px;top:80px;width:380px;height:46px;background:#2b2b2b;border-radius:3px"></div>
+        <div id="w_s" class="abs" style="left:170px;top:146px;width:260px;height:16px;background:#CFCFCF;border-radius:3px"></div>
+        <div id="w_cards"></div>
+      </div>
+      <div id="w_cl" class="abs" style="left:299px;top:20px;width:2px;height:676px;background:repeating-linear-gradient(#E0A800 0 10px,transparent 10px 18px)"></div>
+      <div id="w_new">
+        <div id="w_t1" class="abs" style="left:48px;top:64px;width:300px;height:46px;background:#2b2b2b;border-radius:3px"></div>
+        <div id="w_t2" class="abs" style="left:48px;top:122px;width:200px;height:46px;background:#2b2b2b;border-radius:3px"></div>
+        <div id="w_ll" class="abs" style="left:46px;top:20px;width:2px;height:676px;background:repeating-linear-gradient(#E0A800 0 10px,transparent 10px 18px)"></div>
+        <div id="w_sz" class="abs" style="left:24px;top:24px;width:552px;height:668px;border:2.5px dashed #E0A800;border-radius:2px"></div>
+        <div id="w_big" class="abs nw" style="left:40px;top:250px;font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:300px;line-height:300px;color:#1b1b1b;transform-origin:0 100%">1</div>
+        <div id="w_cap" class="abs" style="left:52px;top:590px">
+          <div style="width:220px;height:12px;background:#CFCFCF;border-radius:2px;margin-bottom:12px"></div>
+          <div style="width:160px;height:12px;background:#CFCFCF;border-radius:2px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- R4 tone -->
+  <div id="g_r4" class="grp">
+    <div class="pillL nw" id="p_r4"><div class="num">04</div><b>口气</b><i>(Tone)</i></div>
+    <div id="doc4" class="card" style="left:100px;top:370px;width:880px;height:330px;padding:30px 40px">
+      <div style="font-size:20px;color:#888;font-weight:700;margin-bottom:14px">AI 写的文案 <span style="font-family:'Inter';font-weight:500;font-size:16px;color:#aaa;margin-left:10px">示意</span></div>
+      <div id="doc4t" style="font-size:33px;line-height:1.72;color:#222">在当今快速变化的时代，AI 味<span id="h_bu" class="hlt">不是</span>审美问题，<span id="h_er" class="hlt">而是</span>决策问题。<span id="h_zd" class="hlt">值得注意的是</span>，大多数人并没有意识到这一点。<span id="h_bz" class="hlt">本质上</span>，这是一场关于选择的较量。</div>
+    </div>
+    <div id="sayL" class="abs nw" style="left:100px;top:730px;color:#333;font-size:22px;font-weight:700">跟朋友这么说 <span style="font-family:'Inter';font-weight:500;font-size:17px;color:#666;font-style:italic">(Say it like this)</span></div>
+    <div id="bb1" class="abs nw" style="left:100px;top:776px;padding:14px 26px;background:#fff;border-radius:6px 22px 22px 22px;font-size:32px;font-weight:600;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.14)">AI 味，就是你没做的决定。</div>
+    <div id="bb2" class="abs nw" style="left:100px;top:878px;padding:14px 26px;background:#fff;border-radius:6px 22px 22px 22px;font-size:32px;font-weight:600;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.14)">它拿默认值帮你填了。</div>
+    <div id="bb3" class="abs nw" style="left:100px;top:980px;padding:14px 26px;background:#fff;border-radius:6px 22px 22px 22px;font-size:32px;font-weight:600;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.14)">拿回来就行。</div>
+  </div>
+  <!-- R5 rhythm -->
+  <div id="g_r5" class="grp">
+    <div class="pillL nw" id="p_r5"><div class="num">05</div><b>节奏</b><i>(Rhythm)</i></div>
+    <div id="doc5" class="card" style="left:100px;top:380px;width:880px;height:540px;padding:30px 40px">
+      <div style="font-size:20px;color:#888;font-weight:700;margin-bottom:26px">AI 的回答 <span style="font-family:'Inter';font-weight:500;font-size:16px;color:#aaa;margin-left:10px">示意</span></div>
+      <div id="l5"></div>
+      <div id="gold" class="nw" style="margin-top:34px;display:flex;align-items:center;gap:14px"><img src="ic/sparkles.svg" style="width:52px;height:52px"><span style="font-size:46px;font-weight:900;color:#111">「这，才是真正的智慧。」</span></div>
+    </div>
+  </div>
+  <!-- HAL -->
+  <div id="g_hal" class="grp">
+    <div class="pillL nw" id="p_hal"><img src="ic/robot.svg"><b>一本正经</b><i>(Hallucination)</i></div>
+    <div id="hcard" class="card" style="left:100px;top:380px;width:880px;height:440px;padding:30px 40px">
+      <div style="font-size:20px;color:#888;font-weight:700;margin-bottom:18px">AI 的回答 <span style="font-family:'Inter';font-weight:500;font-size:16px;color:#aaa;margin-left:10px">示意</span></div>
+      <div style="font-size:36px;line-height:1.7;color:#222">根据<span id="hh1" class="hlt">斯坦福大学 2024 年的研究</span>，<span id="hh2" class="hlt">87.3%</span> 的职场人每天使用 AI 超过 3 小时。</div>
+      <div id="cite" class="nw" style="display:inline-block;margin-top:22px;padding:8px 16px;border:1.5px solid #bbb;border-radius:6px;font-family:'Inter',sans-serif;font-size:20px;color:#666">[1] Stanford AI Workforce Report, 2024</div>
+    </div>
+    <div id="stamp" class="abs nw" style="left:520px;top:700px;padding:12px 22px;background:#FFCE30;border:4px solid #111;color:#111;font-size:34px;font-weight:900;transform-origin:50% 50%">查无此文 <span style="font-family:'Inter';font-size:18px;font-weight:800;letter-spacing:.12em">NOT FOUND</span></div>
+  </div>
+  <!-- PROMPT -->
+  <div id="g_pr" class="grp">
+    <div id="chips" class="abs nw" style="left:100px;top:268px;display:flex;gap:14px">
+      <div id="ch1" style="height:46px;padding:0 20px;border-radius:23px;background:#111;color:#fff;font-size:22px;font-weight:700;line-height:46px">截图保存</div>
+      <div id="ch2" style="height:46px;padding:0 20px;border-radius:23px;background:#111;color:#fff;font-size:22px;font-weight:700;line-height:46px">完整版在评论区</div>
+    </div>
+    <div id="pcard" class="card" style="left:100px;top:336px;width:880px;padding:32px 40px 18px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px"><div><span style="font-size:30px;font-weight:900;color:#111">去默认值 · 系统提示词</span><span style="font-family:'Inter';font-size:16px;letter-spacing:.2em;color:#999;margin-left:12px">SYSTEM PROMPT</span></div><div id="llms" style="font-family:'Inter';font-size:17px;color:#888">豆包 / DeepSeek / Claude</div></div>
+      <div id="plist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DARK ================= -->
+<div id="L_dk" class="layer"><img id="dkbg"><div id="dkdim"></div><div id="dkvig"></div>
+  <!-- S6 how AI works -->
+  <div id="g_s6" class="grp"><div class="world" id="w_s6">
+    <div id="thumbs"></div>
+    <div id="words"></div>
+    <div class="wlab nw" id="lab_img" style="left:130px;top:350px">IMAGES · 10⁶+</div>
+    <div class="wlab nw" id="lab_wd" style="left:130px;top:800px">WORDS · 10⁸+</div>
+    <div id="nocon" class="abs" style="left:110px;top:330px;width:860px;height:720px;border:2px dashed rgba(255,255,255,.6);border-radius:4px"></div>
+    <div class="wlab nw" id="lab_nc" style="left:690px;top:300px">NO CONSTRAINTS</div>
+    <div id="safe" class="abs" style="left:420px;top:570px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(255,255,255,.75)"></div>
+    <div id="safel" class="abs nw" style="left:0;width:1080px;top:830px;text-align:center;color:#fff"><span class="kw" style="font-size:40px;transform-origin:50% 50%">安全区</span> <span class="ken" style="font-size:20px">(Safe zone)</span></div>
+    <svg id="bell" class="abs" width="1080" height="1100" style="left:0;top:0;overflow:visible">
+      <path id="bellp" d="" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="3"/>
+      <line id="bellc" x1="540" y1="540" x2="540" y2="1000" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="6 8"/>
+      <circle id="belld" cx="540" cy="560" r="10" fill="#FFCE30"/>
+      <line x1="140" y1="1000" x2="940" y2="1000" stroke="rgba(255,255,255,.35)" stroke-width="2" id="bellx"/>
+    </svg>
+    <div id="sixty" class="abs nw" style="left:0;width:1080px;top:380px;text-align:center;color:#fff"><span style="font-family:'Inter Display','Inter';font-weight:900;font-size:120px;line-height:130px">60</span><div style="margin-top:-4px"><span class="kw" style="font-size:34px;transform-origin:50% 50%">平均值</span> <span class="ken" style="font-size:20px">(Average)</span></div></div>
+  </div>
+    <div class="pillL nw" id="p_s6"><img src="ic/robot.svg"><b>AI 怎么干活</b><i>(How AI works)</i></div>
+  </div>
+  <!-- S7 defaults form -->
+  <div id="g_s7" class="grp"><div class="world" id="w_s7">
+    <div id="form" class="abs" style="left:110px;top:380px;width:860px;height:640px;border:1.5px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.03)">
+      <div class="wlab nw" style="left:40px;top:28px">DECISIONS  ·  本该你做的决定</div>
+      <div id="frows"></div>
+    </div>
+    <img id="robo" src="ic/robot.svg" class="abs" style="left:860px;top:318px;width:96px;height:96px;transform-origin:50% 100%">
+  </div>
+    <div class="pillL nw" id="p_s7"><b>什么是 AI 味</b><i>(AI flavor)</i></div>
+  </div>
+  <!-- R1 color -->
+  <div id="g_r1" class="grp"><div class="world" id="w_r1">
+    <div id="post" class="abs" style="left:260px;top:360px;width:560px;height:720px;border-radius:6px;overflow:hidden;background:#141826;box-shadow:0 24px 60px rgba(0,0,0,.5)">
+      <div id="pg_grad" class="abs" style="inset:0;background:linear-gradient(160deg,#2b1055 0%,#4b2bd6 45%,#0aa6ff 100%)"></div>
+      <div id="pg_flat" class="abs" style="inset:0;background:#171717"></div>
+      <div id="pg_orb1" class="abs" style="left:-90px;top:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,60,220,.75),transparent 65%)"></div>
+      <div id="pg_orb2" class="abs" style="left:300px;top:380px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,255,.7),transparent 65%)"></div>
+      <div id="pg_grid" class="abs" style="left:-200px;top:420px;width:960px;height:420px;transform:perspective(380px) rotateX(58deg);background-image:linear-gradient(rgba(0,240,255,.8) 2px,transparent 2px),linear-gradient(90deg,rgba(0,240,255,.8) 2px,transparent 2px);background-size:60px 60px"></div>
+      <div class="abs" style="left:0;top:0;width:560px;height:720px">
+        <div id="pg_kick" class="abs nw" style="left:48px;top:64px;font-family:'Inter';font-weight:600;font-size:18px;letter-spacing:.24em;color:rgba(255,255,255,.7)">GUIDE · 2026</div>
+        <div id="pg_title" class="abs nw" style="left:48px;top:110px;font-size:72px;line-height:86px;font-weight:900;color:#fff"><span>效率</span><span id="pg_acc">翻倍</span><br><span>的秘密</span></div>
+        <div id="pg_sub" class="abs" style="left:48px;top:300px;width:460px;font-size:24px;line-height:1.6;color:rgba(255,255,255,.78)">每个人都需要的 3 个方法</div>
+        <div id="pg_chips" class="abs" style="left:48px;top:510px;display:flex;gap:14px"></div>
+        <div id="pg_btn" class="abs nw" style="left:48px;top:606px;width:220px;height:58px;border-radius:29px;color:#fff;font-size:22px;font-weight:700;text-align:center;line-height:58px">立即领取 →</div>
+      </div>
+      <div class="mk" style="right:10px;bottom:6px;color:rgba(255,255,255,.45)">示意</div>
+    </div>
+    <div id="sw" class="abs nw" style="left:808px;top:296px;display:none"></div>
+  </div>
+    <div class="pillL nw" id="p_r1"><div class="num">01</div><b>配色</b><i>(Color)</i></div>
+    <div id="light" class="abs nw" style="left:760px;top:288px;height:52px;display:flex;align-items:center;gap:12px;color:#fff;font-family:'Inter';font-weight:700;font-size:18px;letter-spacing:.18em">LIGHTS
+      <div style="position:relative;width:76px;height:40px;border-radius:20px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5)"><div id="knob" style="position:absolute;top:5px;left:40px;width:28px;height:28px;border-radius:50%;background:#fff"></div></div></div>
+  </div>
+  <!-- R3 texture -->
+  <div id="g_r3" class="grp"><div class="world" id="w_r3">
+    <div id="tbtn" class="abs nw" style="left:310px;top:470px;width:460px;height:220px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;color:#fff;background:#2a2a2a;transform-origin:50% 50%">立即开始</div>
+    <img id="sp1" src="ic/sparkles.svg" class="abs" style="left:286px;top:430px;width:70px;height:70px">
+    <img id="sp2" src="ic/sparkles.svg" class="abs" style="left:730px;top:650px;width:56px;height:56px">
+    <div id="newb" class="abs nw" style="left:700px;top:448px;padding:4px 14px;border-radius:14px;background:linear-gradient(90deg,#ff4fd8,#7c4dff);color:#fff;font-family:'Inter';font-weight:800;font-size:20px">NEW</div>
+    <div id="tlist" class="abs" style="left:330px;top:790px;width:420px"></div>
+  </div>
+    <div class="pillL nw" id="p_r3"><div class="num">03</div><b>质感</b><i>(Texture)</i></div>
+  </div>
+</div>
+
+<div id="hud"><div id="hch"></div><div id="htc"></div><div id="hbar"></div></div>
+<div id="sCN"></div><div id="sEN"></div>
+<div id="foot" class="nw">@Ryan的硅基补全计划</div>
+</div>
+<script src="cues.js"></script>
+<script src="scenes.js"></script>
+</body></html>
