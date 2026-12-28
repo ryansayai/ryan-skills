@@ -3,7 +3,7 @@
 > **出品**：Ryan的硅基补全计划（[@ryansayai](https://github.com/ryansayai)）  
 > **个人交互官网**：👉 [**https://ryansayai.github.io**](https://ryansayai.github.io)  
 > **配套文字资料与全套提示词库**：👉 [**ryansayai/ryan-ai-toolkit**](https://github.com/ryansayai/ryan-ai-toolkit)  
-> **飞书云文档实时同步版**：👉 [**在线阅读 16 篇完整实战全集**](https://tcn3iq6zlpv5.feishu.cn/wiki/ITgNw3VaDihMnokk6OEcNblXndh)
+> **飞书云文档实时同步版**：👉 [**在线阅读 24 篇分类完整实战全集**](https://tcn3iq6zlpv5.feishu.cn/wiki/ITgNw3VaDihMnokk6OEcNblXndh)
 
 本仓库收录 Ryan 实战打磨、可直接用于 **Google Antigravity（反重力）、Claude Code、Codex、Cursor** 等主流 AI Agent 的 **4 套原创口播视频包装与封面生成 Skill**，遵循社区通用 `skills/<name>/SKILL.md` 目录标准，开箱即用。
 
@@ -83,8 +83,10 @@ ryan-skills/
 
 本仓库全部原创 Skill 与模板采用 [MIT License](./LICENSE) 开源。你可以自由用于个人或商业视频制作、二次修改品牌色与署名样式；如做公开二次分发请保留原作者署名。
 
-### 全平台交流
-- **微信个人号**：`ryansayai`（加好友请备注「进群」或 `GitHub`）
+### 全平台交流与私域服务
+- **资料与 Skill 全部免费**，直接拿走用。
+- **AI 自媒体交流群**：前 100 人 **39 元**（交个朋友），之后 **99 元**（付一次管一年，7 天内觉得没用全额退）。加微信 **`ryansayai`** 备注 **「进群」**。
+- **一对一咨询 / 自媒体带做**：群友 **299 元/小时**，非群友 **499 元/小时**（看视频、改稿子、做动效、搭不露脸 IP，先把问题发我，帮不上不收钱）。加微信 **`ryansayai`** 备注 **「咨询」**。
 - **抖音 / 微信公众号 / 视频号 / 小红书**：全平台同名 **`Ryan的硅基补全计划`**
 
 *Turn information into judgment — 学会把信息变成判断，这里是 Ryan，陪你一起补全。*
